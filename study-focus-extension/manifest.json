@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Study Focus",
+  "version": "1.0",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "notifications",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html", "blocked.css", "blocked.js",
+        "analytics.html", "analytics.js",
+        "options.html", "options.js",
+        "auth.html", "auth.js",
+        "config.js",
+        "icons/icon.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

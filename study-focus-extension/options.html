@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Block List Settings</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 30px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 22px;
+  color: #22c55e;
+  margin-bottom: 6px;
+}
+
+.header p {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Add site input row */
+.add-section {
+  background: rgba(255,255,255,0.07);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.add-section h2 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 13px;
+  outline: none;
+}
+
+input::placeholder { opacity: 0.5; }
+
+input:focus {
+  border-color: #22c55e;
+}
+
+.add-btn {
+  padding: 10px 18px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.add-btn:hover { background: #16a34a; }
+
+.hint {
+  font-size: 11px;
+  opacity: 0.45;
+  margin-top: 8px;
+}
+
+/* Site list */
+.list-section {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.list-section h2 {
+  font-size: 14px;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+.site-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+}
+
+.site-item:last-child { border-bottom: none; }
+
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-name span { opacity: 0.85; }
+
+.default-tag {
+  font-size: 10px;
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.custom-tag {
+  font-size: 10px;
+  background: rgba(59,130,246,0.15);
+  color: #3b82f6;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.remove-btn {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.remove-btn:hover { background: rgba(239,68,68,0.3); }
+
+.empty {
+  text-align: center;
+  opacity: 0.45;
+  padding: 20px;
+  font-size: 13px;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  height: 20px;
+  color: #22c55e;
+}
+
+.close-btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 25px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.close-btn:hover { background: rgba(255,255,255,0.15); }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚙️ Manage Block List</h1>
+  <p>Sites blocked during focus sessions</p>
+</div>
+
+<!-- Add site -->
+<div class="add-section">
+  <h2>Add a site to block</h2>
+  <div class="input-row">
+    <input type="text" id="siteInput" placeholder="e.g. netflix.com">
+    <button class="add-btn" id="addBtn">+</button>
+  </div>
+  <p class="hint">Just the domain — no https:// needed</p>
+</div>
+
+<!-- Site list -->
+<div class="list-section">
+  <h2>🚫 Currently Blocked</h2>
+  <div id="siteList"></div>
+</div>
+
+<div id="message"></div>
+
+<button class="close-btn" onclick="window.close()">✕ Close</button>
+
+<script src="options.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Focus</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1 id="status">Study Focus Active 📚</h1>
+
+  <div id="timer">00:00:00</div>
+
+  <p class="subtitle">Focus Session Active — Build Momentum.</p>
+
+  <!-- Hidden until session completes -->
+  <div id="unlockSection" style="display:none; margin-top:20px;">
+    <h2>Enter Unlock Code</h2>
+    <input type="text" id="codeInput" placeholder="4-digit code from notification">
+    <br>
+    <button id="unlockBtn" style="margin-top:10px; padding:10px 20px; background:#22c55e; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">
+      Unlock
+    </button>
+  </div>
+
+  <button id="emergencyBtn" class="emergency">
+    🚨 Emergency Exit (1 per day)
+  </button>
+
+</div>
+
+<script src="blocked.js"></script>
+
+</body>
+</html>

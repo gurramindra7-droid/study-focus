@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Analytics</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 30px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #22c55e;
+  margin-bottom: 5px;
+}
+
+.header p {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Stat Cards */
+.cards {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  min-width: 140px;
+  flex: 1;
+}
+
+.card .value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #22c55e;
+}
+
+.card .label {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 5px;
+}
+
+/* Chart */
+.chart-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.chart-section h2 {
+  font-size: 15px;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 150px;
+  gap: 8px;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  background: #22c55e;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
+  min-height: 4px;
+  position: relative;
+}
+
+.bar.today {
+  background: #3b82f6;
+}
+
+.bar-count {
+  font-size: 11px;
+  color: #22c55e;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.bar-count.today {
+  color: #3b82f6;
+}
+
+.day-label {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+/* Session History */
+.history-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.history-section h2 {
+  font-size: 15px;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.session-item:last-child {
+  border-bottom: none;
+}
+
+.session-date { opacity: 0.7; }
+
+.session-duration {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.empty {
+  text-align: center;
+  opacity: 0.5;
+  padding: 20px;
+  font-size: 13px;
+}
+
+.back-btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 25px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Study Analytics</h1>
+  <p>Your focus session history</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="cards">
+  <div class="card">
+    <div class="value" id="totalSessions">0</div>
+    <div class="label">Total Sessions</div>
+  </div>
+  <div class="card">
+    <div class="value" id="todayTime">0m</div>
+    <div class="label">Today</div>
+  </div>
+  <div class="card">
+    <div class="value" id="weekTime">0m</div>
+    <div class="label">This Week</div>
+  </div>
+</div>
+
+<!-- Bar Chart -->
+<div class="chart-section">
+  <h2>📅 Sessions This Week</h2>
+  <div class="chart" id="chart"></div>
+</div>
+
+<!-- Session History -->
+<div class="history-section">
+  <h2>🕘 Recent Sessions</h2>
+  <div id="historyList"></div>
+</div>
+
+<button class="back-btn" onclick="window.close()">✕ Close</button>
+
+<script src="analytics.js"></script>
+
+</body>
+</html>

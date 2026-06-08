@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Focus</title>
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+  width: 280px;
+  margin: 0;
+  padding: 15px;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  text-align: center;
+}
+
+h2 { margin-bottom: 15px; font-weight: 600; }
+
+/* User bar at top */
+.user-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.user-bar span { opacity: 0.7; }
+.user-bar strong { color: #22c55e; }
+
+.logout-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.logout-btn:hover { background: rgba(255,255,255,0.1); }
+
+/* Not logged in bar */
+.login-bar {
+  background: rgba(59,130,246,0.15);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #3b82f6;
+}
+
+.login-bar:hover { background: rgba(59,130,246,0.25); }
+
+.timer-box {
+  background: rgba(255,255,255,0.08);
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+#timer {
+  font-size: 38px;
+  font-weight: bold;
+  color: #22c55e;
+}
+
+.session {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 4px 0 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.start { background: #22c55e; color: white; }
+.start:hover { background: #16a34a; }
+
+.stop { background: #f59e0b; color: white; }
+.stop:hover { background: #d97706; }
+
+.emergency { background: #ef4444; color: white; }
+.emergency:hover { background: #dc2626; }
+
+.analytics { background: #3b82f6; color: white; }
+.analytics:hover { background: #2563eb; }
+
+.settings { background: rgba(255,255,255,0.1); color: white; }
+.settings:hover { background: rgba(255,255,255,0.18); }
+
+#status {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+</style>
+</head>
+<body>
+
+<h2>📚 Study Focus</h2>
+
+<!-- Shows based on login state -->
+<div id="userBar" style="display:none" class="user-bar">
+  <span>👤 <strong id="userName"></strong></span>
+  <button class="logout-btn" id="logoutBtn">Logout</button>
+</div>
+
+<div id="loginBar" class="login-bar" style="display:none">
+  🔐 Login to sync sessions to cloud
+</div>
+
+<div class="timer-box">
+  <div id="timer">25:00</div>
+  <p class="session">Pomodoro Session</p>
+</div>
+
+<div class="buttons">
+  <button id="startBtn" class="start">▶ Start Focus</button>
+  <button id="stopBtn" class="stop">⏹ Stop Focus</button>
+  <button id="emergencyBtn" class="emergency">🚨 Emergency Exit</button>
+  <button id="analyticsBtn" class="analytics">📊 View Analytics</button>
+  <button id="settingsBtn" class="settings">⚙️ Manage Block List</button>
+</div>
+
+<p id="status">Status: Idle</p>
+
+<script src="popup.js"></script>
+</body>
+</html>
