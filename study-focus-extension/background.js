@@ -13,7 +13,18 @@ const API = CONFIG.API_URL;
 
 let sessionCompleted = false;
 
-// Save to local storage AND send to backend
+// ===== Broadcast to all tabs =====
+function broadcastToTabs(action) {
+  chrome.tabs.query({}, (tabs) => {
+    tabs.forEach(tab => {
+      try {
+        chrome.tabs.sendMessage(tab.id, { action: action }).catch(() => {});
+      } catch(e) {}
+    });
+  });
+}
+
+// ===== Session save =====
 function saveSession() {
   const sessionData = {
     date: new Date().toLocaleDateString(),
@@ -21,7 +32,6 @@ function saveSession() {
     timestamp: Date.now()
   };
 
-  // Step 1 — always save locally first (works without internet)
   chrome.storage.local.get(["sessions"], (result) => {
     const sessions = result.sessions || [];
     sessions.push(sessionData);
@@ -30,13 +40,11 @@ function saveSession() {
     });
   });
 
-  // Step 2 — send to backend if user is logged in
   chrome.storage.local.get(["authToken"], async (result) => {
     if (!result.authToken) {
       console.log("Not logged in — session saved locally only.");
       return;
     }
-
     try {
       const res = await fetch(`${API}/session`, {
         method: "POST",
@@ -46,13 +54,11 @@ function saveSession() {
         },
         body: JSON.stringify(sessionData)
       });
-
       if (res.ok) {
         console.log("Session synced to backend ✅");
       } else {
         console.log("Backend save failed — kept locally.");
       }
-
     } catch (error) {
       console.log("Backend unreachable — kept locally.");
     }
@@ -65,22 +71,22 @@ function generateCode() {
 
 function handleSessionComplete() {
   const code = generateCode();
-
   chrome.storage.local.set({
     focusActive: false,
     unlockCode: code
   }, () => {
     saveSession();
-
+    broadcastToTabs("focusStopped");
     chrome.notifications.create("focusDone", {
       type: "basic",
       iconUrl: "icons/icon.png",
-      title: "Focus Session Complete! 🎉",
+      title: "Focus Session Complete!",
       message: `Great work! Your unlock code is: ${code}`
     });
   });
 }
 
+// ===== Message Listener =====
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.action === "startFocus") {
@@ -89,7 +95,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       focusActive: true,
       startTime: Date.now(),
       unlockCode: null
-    }, () => { sendResponse({ success: true }); });
+    }, () => {
+      sendResponse({ success: true });
+      broadcastToTabs("focusStarted");
+    });
     return true;
   }
 
@@ -99,7 +108,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       focusActive: false,
       startTime: null,
       unlockCode: null
-    }, () => { sendResponse({ success: true }); });
+    }, () => {
+      sendResponse({ success: true });
+      broadcastToTabs("focusStopped");
+    });
     return true;
   }
 
@@ -109,15 +121,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({ timeLeft: SESSION_SECONDS, unlockCode: null });
         return;
       }
-
       const elapsed = Math.floor((Date.now() - result.startTime) / 1000);
       const timeLeft = Math.max(SESSION_SECONDS - elapsed, 0);
-
       if (timeLeft === 0 && !sessionCompleted) {
         sessionCompleted = true;
         handleSessionComplete();
       }
-
       sendResponse({
         timeLeft,
         unlockCode: timeLeft === 0 ? result.unlockCode : null
@@ -136,7 +145,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.action === "verifyCode") {
     chrome.storage.local.get(["unlockCode"], (result) => {
       if (result.unlockCode && msg.code === result.unlockCode) {
-        chrome.storage.local.set({ focusActive: false, unlockCode: null });
+        chrome.storage.local.set({ focusActive: false, unlockCode: null }, () => {
+          broadcastToTabs("focusStopped");
+        });
         sendResponse({ success: true });
       } else {
         sendResponse({ success: false });
@@ -157,7 +168,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           focusActive: false,
           startTime: null,
           unlockCode: null
-        }, () => { sendResponse({ success: true }); });
+        }, () => {
+          sendResponse({ success: true });
+          broadcastToTabs("focusStopped");
+        });
       }
     });
     return true;
@@ -165,6 +179,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 });
 
+// ===== Tab Blocking =====
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status !== "complete") return;
   if (!tab.url) return;

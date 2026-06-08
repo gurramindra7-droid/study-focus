@@ -2,12 +2,12 @@
   "manifest_version": 3,
   "name": "Study Focus",
   "version": "1.0",
+  "description": "A premium focus timer with website blocking and analytics.",
 
   "permissions": [
     "storage",
     "tabs",
-    "notifications",
-    "alarms"
+    "notifications"
   ],
 
   "host_permissions": [
@@ -19,7 +19,8 @@
   },
 
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_title": "Study Focus"
   },
 
   "content_scripts": [
@@ -32,10 +33,14 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "blocked.html", "blocked.css", "blocked.js",
-        "analytics.html", "analytics.js",
-        "options.html", "options.js",
-        "auth.html", "auth.js",
+        "blocked.html",
+        "blocked.js",
+        "analytics.html",
+        "analytics.js",
+        "options.html",
+        "options.js",
+        "auth.html",
+        "auth.js",
         "config.js",
         "icons/icon.png"
       ],

@@ -1,36 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Study Focus</title>
-  <link rel="stylesheet" href="blocked.css">
+<meta charset="UTF-8">
+<title>Study Focus - Focus Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #00FF88;
+  --primary-glow: rgba(0,255,136,0.4);
+  --secondary: #3B82F6;
+  --accent: #8B5CF6;
+  --danger: #FF4D4D;
+  --danger-glow: rgba(255,77,77,0.3);
+  --bg-deep: #060B18;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--bg-deep); color: white;
+  font-family: 'Inter', -apple-system, sans-serif;
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+}
+.mesh-bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+}
+.mesh-gradient {
+  position: absolute; inset: -50%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,255,136,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 80%, rgba(139,92,246,0.05) 0%, transparent 50%);
+  animation: meshMove 12s ease-in-out infinite alternate;
+}
+@keyframes meshMove {
+  0% { transform: translate(0,0) scale(1) rotate(0deg); }
+  33% { transform: translate(3%,-2%) scale(1.05) rotate(2deg); }
+  66% { transform: translate(-2%,3%) scale(1.02) rotate(-1deg); }
+  100% { transform: translate(2%,2%) scale(1.08) rotate(3deg); }
+}
+.mesh-aurora {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,255,136,0.02) 30%, rgba(59,130,246,0.02) 50%, transparent 70%);
+  animation: aurora 8s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { opacity: 0.3; transform: translateY(0); }
+  100% { opacity: 0.8; transform: translateY(-5%); }
+}
+.particles {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1;
+}
+.particle {
+  position: absolute; border-radius: 50%; opacity: 0;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+.particle:nth-child(1) { left: 15%; width: 4px; height: 4px; background: var(--primary); animation-delay: 0s; }
+.particle:nth-child(2) { left: 30%; width: 2px; height: 2px; background: var(--secondary); animation-delay: 1.5s; }
+.particle:nth-child(3) { left: 50%; width: 3px; height: 3px; background: var(--accent); animation-delay: 3s; }
+.particle:nth-child(4) { left: 65%; width: 2px; height: 2px; background: var(--primary); animation-delay: 2s; }
+.particle:nth-child(5) { left: 80%; width: 3px; height: 3px; background: var(--secondary); animation-delay: 4s; }
+.particle:nth-child(6) { left: 40%; width: 1px; height: 1px; background: white; animation-delay: 5s; }
+.particle:nth-child(7) { left: 90%; width: 2px; height: 2px; background: var(--accent); animation-delay: 2.5s; }
+.particle:nth-child(8) { left: 20%; width: 3px; height: 3px; background: var(--primary); animation-delay: 6s; }
+@keyframes particleFloat {
+  0% { bottom: -20px; opacity: 0; transform: scale(0); }
+  10% { opacity: 0.8; transform: scale(1); }
+  85% { opacity: 0.6; }
+  100% { bottom: 100%; opacity: 0; transform: scale(0.5); }
+}
+.main-card {
+  position: relative; z-index: 2;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 32px; padding: 50px 60px;
+  text-align: center; max-width: 600px; width: 90%;
+  box-shadow: 0 0 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: cardEntrance 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes cardEntrance {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.main-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 32px; padding: 1px;
+  background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(59,130,246,0.1), transparent 40%, transparent 60%, rgba(139,92,246,0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.lock-icon { font-size: 28px; margin-bottom: 16px; display: inline-block; animation: lockPulse 3s ease-in-out infinite; }
+@keyframes lockPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+#statusTitle {
+  font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 4px;
+  color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); margin-bottom: 30px;
+}
+.flip-clock { perspective: 400px; margin-bottom: 16px; }
+.flip-time { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.flip-unit { display: flex; flex-direction: column; align-items: center; }
+.flip-digits { display: flex; gap: 4px; }
+.flip-digit {
+  position: relative; width: 80px; height: 100px;
+  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 64px; font-weight: 800; color: white;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.3); overflow: hidden;
+}
+.flip-digit::before {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px;
+  background: rgba(255,255,255,0.06); z-index: 1;
+}
+.flip-digit span {
+  position: relative; z-index: 2;
+  background: linear-gradient(180deg, white 40%, rgba(255,255,255,0.6) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,255,136,0.3));
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.flip-separator {
+  font-size: 48px; font-weight: 300; color: rgba(255,255,255,0.3);
+  animation: blink 1s step-end infinite; margin-bottom: 20px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.flip-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+  color: rgba(255,255,255,0.3); margin-top: 8px; font-weight: 500;
+}
+.progress-wrapper {
+  position: relative; width: 120px; height: 120px; margin: 24px auto 16px;
+}
+.progress-ring-bg { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 3; }
+.progress-ring-fill {
+  fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+  filter: drop-shadow(0 0 10px var(--primary-glow));
+  transform: rotate(-90deg); transform-origin: center;
+}
+.progress-text {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+#progressPercent {
+  font-size: 26px; font-weight: 800; color: var(--primary);
+  text-shadow: 0 0 20px var(--primary-glow);
+}
+.progress-label {
+  font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.3); font-weight: 600; margin-top: 2px;
+}
+#quoteText {
+  font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 400;
+  line-height: 1.6; margin-top: 8px; font-style: italic;
+  transition: opacity 0.4s ease;
+}
+#quoteAuthor {
+  font-size: 11px; color: rgba(255,255,255,0.2);
+  margin-top: 6px; font-style: normal; font-weight: 500; letter-spacing: 1px;
+  transition: opacity 0.4s ease;
+}
+#unlockSection { display: none; margin-top: 28px; }
+.unlock-title {
+  font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 500;
+  margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.unlock-input-row { display: flex; gap: 8px; justify-content: center; }
+#codeInput {
+  width: 200px; padding: 12px 16px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
+  color: white; font-size: 20px; font-family: 'Inter', sans-serif;
+  font-weight: 700; text-align: center; letter-spacing: 8px;
+  outline: none; transition: all 0.3s;
+}
+#codeInput:focus { border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
+#unlockBtn {
+  padding: 12px 24px; background: linear-gradient(135deg, var(--primary), #00CC6A);
+  color: #060B18; border: none; border-radius: 12px; cursor: pointer;
+  font-weight: 700; font-size: 13px; font-family: 'Inter', sans-serif;
+  transition: all 0.3s; box-shadow: 0 0 20px var(--primary-glow);
+}
+#unlockBtn:hover { transform: translateY(-1px); box-shadow: 0 0 30px var(--primary-glow); }
+#emergencyBtn {
+  margin-top: 20px; padding: 10px 20px;
+  background: rgba(255,77,77,0.1); border: 1px solid rgba(255,77,77,0.2);
+  color: var(--danger); border-radius: 10px; cursor: pointer;
+  font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
+  transition: all 0.3s;
+}
+#emergencyBtn:hover { background: rgba(255,77,77,0.2); border-color: rgba(255,77,77,0.4); }
+#emergencyBtn:active { transform: scale(0.97); }
+</style>
 </head>
 <body>
-
-<div class="container">
-
-  <h1 id="status">Study Focus Active 📚</h1>
-
-  <div id="timer">00:00:00</div>
-
-  <p class="subtitle">Focus Session Active — Build Momentum.</p>
-
-  <!-- Hidden until session completes -->
-  <div id="unlockSection" style="display:none; margin-top:20px;">
-    <h2>Enter Unlock Code</h2>
-    <input type="text" id="codeInput" placeholder="4-digit code from notification">
-    <br>
-    <button id="unlockBtn" style="margin-top:10px; padding:10px 20px; background:#22c55e; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">
-      Unlock
-    </button>
-  </div>
-
-  <button id="emergencyBtn" class="emergency">
-    🚨 Emergency Exit (1 per day)
-  </button>
-
+<div class="mesh-bg">
+  <div class="mesh-gradient"></div>
+  <div class="mesh-aurora"></div>
 </div>
-
+<div class="particles">
+  <div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div>
+</div>
+<div class="main-card">
+  <div class="lock-icon">&#128274;</div>
+  <div id="statusTitle">Focus Mode Active</div>
+  <div class="flip-clock">
+    <div class="flip-time">
+      <div class="flip-unit">
+        <div class="flip-digits">
+          <div class="flip-digit"><span id="h1">0</span></div>
+          <div class="flip-digit"><span id="h2">0</span></div>
+        </div>
+        <div class="flip-label">Hours</div>
+      </div>
+      <div class="flip-separator">:</div>
+      <div class="flip-unit">
+        <div class="flip-digits">
+          <div class="flip-digit"><span id="m1">2</span></div>
+          <div class="flip-digit"><span id="m2">5</span></div>
+        </div>
+        <div class="flip-label">Minutes</div>
+      </div>
+      <div class="flip-separator">:</div>
+      <div class="flip-unit">
+        <div class="flip-digits">
+          <div class="flip-digit"><span id="s1">0</span></div>
+          <div class="flip-digit"><span id="s2">0</span></div>
+        </div>
+        <div class="flip-label">Seconds</div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrapper">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+      <circle class="progress-ring-fill" id="ringFill" cx="60" cy="60" r="52"
+              stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+    </svg>
+    <div class="progress-text">
+      <span id="progressPercent">0%</span>
+      <span class="progress-label">Complete</span>
+    </div>
+  </div>
+  <div id="quoteText">"Stay focused. Your future self will thank you."</div>
+  <div id="quoteAuthor">— Study Focus</div>
+  <div id="unlockSection">
+    <div class="unlock-title">Session Complete — Enter Unlock Code</div>
+    <div class="unlock-input-row">
+      <input type="text" id="codeInput" placeholder="----" maxlength="4">
+      <button id="unlockBtn">Unlock</button>
+    </div>
+  </div>
+  <button id="emergencyBtn">&#9888; Emergency Exit</button>
+</div>
 <script src="blocked.js"></script>
-
 </body>
 </html>
